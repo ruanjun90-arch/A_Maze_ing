@@ -7,11 +7,12 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/17 17:18:23 by junruan             #+#    #+#            #
-#   Updated: 2026/04/18 14:25:53 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/19 17:09:10 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import random
+from pattern42 import get_42_cells
 
 NORTH = 1   # 0001
 EAST = 2    # 0010
@@ -94,20 +95,33 @@ class MazeGenerator:
         if self.seed is not None:
             random.seed(self.seed)
 
+        self.sealed = get_42_cells(self.width, self.height)
+        self.visited.update(self.sealed)
+
         start_x, start_y = self.entry
         self._carve(start_x, start_y)
+        if not self.perfect:
+            self._add_loops()
         return self.grid
 
+    def _add_loops(self) -> None:
+        num_extra = int(self.height * self.width * 0.1)
+
+        for _ in range(num_extra):
+            x = random.randint(0, self.width - 1)
+            y = random.randint(0, self.height - 1)
+            direction = random.choice(DIRECTIONS)
+            nx = x + DX[direction]
+            ny = y + DY[direction]
+            if (x, y) in self.sealed or (nx, ny) in self.sealed:
+                continue
+            if 0 <= nx < self.width and 0 <= ny < self.height:
+                if self.grid[y][x] & direction:
+                    self._remove_wall(x, y, direction)
 
     def save_to_file(self, filename: str)->None:
         maze = self.grid
         with open(filename, "w") as f:
             for row in maze:
-                row = "".join(format(cell, "X") for cell in row)
-                f.write(row + "\n")
-
-
-if __name__ == "__main__":
-    maze = MazeGenerator(10, 15, (0, 0), (9, 14), True, seed=42)
-    maze.generate()
-    maze.save_to_file("maze.txt")
+                row_str = "".join(format(cell, "X") for cell in row)
+                f.write(row_str + "\n")
