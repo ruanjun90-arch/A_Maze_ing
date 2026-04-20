@@ -7,17 +7,17 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/17 17:18:23 by junruan             #+#    #+#            #
-#   Updated: 2026/04/19 17:09:10 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/19 17:23:44 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import random
 from pattern42 import get_42_cells
 
-NORTH = 1   # 0001
-EAST = 2    # 0010
-SOUTH = 4   # 0100
-WEST = 8    # 1000
+NORTH = 1
+EAST = 2
+SOUTH = 4
+WEST = 8
 ALL_WALLS = NORTH | EAST | SOUTH | WEST
 
 DX = {NORTH: 0, EAST: 1, SOUTH: 0, WEST: -1}
