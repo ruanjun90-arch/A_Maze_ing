@@ -56,9 +56,10 @@
 - [x] Ajout de loops quand `perfect=False`
 - [x] `save_to_file` — partie hex du labyrinthe
 - [x] **Validation métier** : `entry != exit`, dans les limites, motif « 42 » peut tenir
+- [x] **BFS — plus court chemin** entre entry et exit
+
 
 ### À faire / 待办
-- [ ] **BFS — plus court chemin** entre entry et exit 🎯 *priorité haute*
 - [ ] **Conversion du chemin** en chaîne `N/E/S/W`
 - [ ] **Format de sortie complet** : ajouter ligne vide + entry + exit + path après le hex
 - [ ] **Détection zones ouvertes 3×3** (interdit par le sujet)

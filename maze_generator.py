@@ -7,11 +7,12 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/17 17:18:23 by junruan             #+#    #+#            #
-#   Updated: 2026/04/20 20:26:01 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/20 21:38:05 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import random
+from collections import deque
 from pattern42 import get_42_cells
 
 NORTH = 1
@@ -138,9 +139,47 @@ class MazeGenerator:
                 if self.grid[y][x] & direction:
                     self._remove_wall(x, y, direction)
 
-    def save_to_file(self, filename: str)->None:
+    def save_to_file(self, filename: str) -> None:
         maze = self.grid
         with open(filename, "w") as f:
             for row in maze:
                 row_str = "".join(format(cell, "X") for cell in row)
                 f.write(row_str + "\n")
+
+    def _bfs(self) -> list[tuple[int, int]]:
+        queue = deque([self.entry])
+        visited = {self.entry}
+        parent: dict[tuple[int, int], tuple[int, int] | None] = {
+            self.entry: None
+        }
+        while queue:
+            current = queue.popleft()
+            if current == self.exit:
+                break
+            x, y = current
+            for direction in DIRECTIONS:
+                if self.grid[y][x] & direction:
+                    continue
+
+                nx = x + DX[direction]
+                ny = y + DY[direction]
+
+                if (nx, ny) in visited:
+                    continue
+
+                visited.add((nx, ny))
+                parent[(nx, ny)] = current
+                queue.append((nx, ny))
+
+        if self.exit not in parent:
+            raise ValueError("Exit is not reachable from entry")
+
+        path = []
+        node: tuple[int, int] | None = self.exit
+        while node is not None:
+            path.append(node)
+            node = parent[node]
+
+        path.reverse()
+        return path
+
