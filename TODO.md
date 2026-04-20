@@ -55,9 +55,9 @@
 - [x] Intégration du motif « 42 » (sealed cells)
 - [x] Ajout de loops quand `perfect=False`
 - [x] `save_to_file` — partie hex du labyrinthe
+- [x] **Validation métier** : `entry != exit`, dans les limites, motif « 42 » peut tenir
 
 ### À faire / 待办
-- [ ] **Validation métier** : `entry != exit`, dans les limites, motif « 42 » peut tenir
 - [ ] **BFS — plus court chemin** entre entry et exit 🎯 *priorité haute*
 - [ ] **Conversion du chemin** en chaîne `N/E/S/W`
 - [ ] **Format de sortie complet** : ajouter ligne vide + entry + exit + path après le hex
