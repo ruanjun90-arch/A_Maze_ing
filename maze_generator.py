@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/17 17:18:23 by junruan             #+#    #+#            #
-#   Updated: 2026/04/19 17:23:44 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/20 20:26:01 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -43,8 +43,23 @@ class MazeGenerator:
         self.perfect = perfect
         self.seed = seed
 
+        self._validate_config()
         self.visited: set[tuple[int, int]] = set()
         self.grid = self._create_grid()
+
+    def _in_bounds(self, point: tuple[int, int]) -> bool:
+        x, y = point
+        return 0 <= x < self.width and 0 <= y < self.height
+
+    def _validate_config(self) -> None:
+        if self.width <= 0 or self.height <= 0:
+            raise ValueError("width and height should be a positive value")
+        if not self._in_bounds(self.entry):
+            raise ValueError("entry is not inside the maze bounds")
+        if not self._in_bounds(self.exit):
+            raise ValueError("exit is not inside the maze bounds")
+        if self.entry == self.exit:
+            raise ValueError("entry and exit should be different")
 
     def _create_grid(self) -> list[list[int]]:
         maze: list[list[int]] = []
@@ -95,7 +110,11 @@ class MazeGenerator:
         if self.seed is not None:
             random.seed(self.seed)
 
-        self.sealed = get_42_cells(self.width, self.height)
+        try:
+            self.sealed = get_42_cells(self.width, self.height)
+        except ValueError as e:
+            print(f"Warning: '42' pattern skipped — {e}")
+            self.sealed = set()
         self.visited.update(self.sealed)
 
         start_x, start_y = self.entry
