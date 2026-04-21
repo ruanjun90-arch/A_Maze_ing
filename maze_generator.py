@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/17 17:18:23 by junruan             #+#    #+#            #
-#   Updated: 2026/04/21 14:08:48 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/21 17:12:11 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -116,14 +116,20 @@ class MazeGenerator:
         try:
             self.sealed = get_42_cells(self.width, self.height)
         except ValueError as e:
-            print(f"Warning: '42' pattern skipped — {e}")
+            print(f"Error: '42' pattern skipped - {e}")
             self.sealed = set()
+        if self.entry in self.sealed or self.exit in self.sealed:
+            raise ValueError("'42' pattern overlaps entry or exit")
         self.visited.update(self.sealed)
 
         start_x, start_y = self.entry
         self._carve(start_x, start_y)
         if not self.perfect:
             self._add_loops()
+
+        if self.has_3x3_open_area():
+            raise ValueError("Maze contains a forbidden 3x3 open area")
+
         return self.grid
 
     def _add_loops(self) -> None:
@@ -140,6 +146,26 @@ class MazeGenerator:
             if 0 <= nx < self.width and 0 <= ny < self.height:
                 if self.grid[y][x] & direction:
                     self._remove_wall(x, y, direction)
+
+    def has_3x3_open_area(self) -> bool:
+        for y in range(self.height - 2):
+            for x in range(self.width - 2):
+                all_open = True
+                for dy in range(3):
+                    for dx in range(3):
+                        cell_x = x + dx
+                        cell_y = y + dy
+                        if dx < 2:
+                            if self.grid[cell_y][cell_x] & EAST:
+                                all_open = False
+                                break
+                        if dy < 2:
+                            if self.grid[cell_y][cell_x] & SOUTH:
+                                all_open = False
+                if all_open:
+                    return True
+
+        return False
 
     def save_to_file(self, filename: str) -> None:
         maze = self.grid

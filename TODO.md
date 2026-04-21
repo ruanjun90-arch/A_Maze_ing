@@ -12,7 +12,7 @@
 | `config_parser.py` | 🧑‍💻 Yoan | 0 / 6 | 🔴 À faire |
 | `a_maze_ing.py` (glue) | 👩‍💻 Junruan | 0 / 5 | 🔴 À faire |
 | `maze_generator.py` — génération | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
-| `maze_generator.py` — sortie + BFS + validation | 👩‍💻 Junruan | 3 / 5 | 🟡 En cours |
+| `maze_generator.py` — sortie + BFS + validation | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
 | `pattern42.py` | 👩‍💻 Junruan | 1 / 1 | 🟢 Fait |
 | Visualisation (ASCII ou MLX) | ❓ À décider | 0 / 5 | 🔴 À faire |
 | Packaging `mazegen-*.whl` | ❓ À décider | 0 / 3 | 🔴 À faire |
@@ -59,10 +59,7 @@
 - [x] **BFS — plus court chemin** entre entry et exit
 - [x] **Conversion du chemin** en chaîne `N/E/S/W`
 - [x] **Format de sortie complet** : ajouter ligne vide + entry + exit + path après le hex
-
-### À faire / 待办
-
-- [ ] **Détection zones ouvertes 3×3** (interdit par le sujet)
+- [x] **Détection zones ouvertes 3×3** (interdit par le sujet)
 
 ### Bugs connus / 已知问题
 - [ ] `_carve` récursif → risque `RecursionError` sur gros labyrinthes. À surveiller. / 递归深度问题，先记着
