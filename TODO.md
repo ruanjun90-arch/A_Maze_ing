@@ -11,8 +11,8 @@
 |---|---|---|---|
 | `config_parser.py` | 🧑‍💻 Yoan | 0 / 6 | 🔴 À faire |
 | `a_maze_ing.py` (glue) | 👩‍💻 Junruan | 0 / 5 | 🔴 À faire |
-| `maze_generator.py` — génération | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait (à raffiner) |
-| `maze_generator.py` — sortie + BFS + validation | 👩‍💻 Junruan | 1 / 5 | 🟡 En cours |
+| `maze_generator.py` — génération | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
+| `maze_generator.py` — sortie + BFS + validation | 👩‍💻 Junruan | 3 / 5 | 🟡 En cours |
 | `pattern42.py` | 👩‍💻 Junruan | 1 / 1 | 🟢 Fait |
 | Visualisation (ASCII ou MLX) | ❓ À décider | 0 / 5 | 🔴 À faire |
 | Packaging `mazegen-*.whl` | ❓ À décider | 0 / 3 | 🔴 À faire |
@@ -55,13 +55,13 @@
 - [x] Intégration du motif « 42 » (sealed cells)
 - [x] Ajout de loops quand `perfect=False`
 - [x] `save_to_file` — partie hex du labyrinthe
-- [x] **Validation métier** : `entry != exit`, dans les limites, motif « 42 » peut tenir
+- [x] **Validation métier**: `entry != exit`, dans les limites, motif « 42 » peut tenir
 - [x] **BFS — plus court chemin** entre entry et exit
-
+- [x] **Conversion du chemin** en chaîne `N/E/S/W`
+- [x] **Format de sortie complet** : ajouter ligne vide + entry + exit + path après le hex
 
 ### À faire / 待办
-- [ ] **Conversion du chemin** en chaîne `N/E/S/W`
-- [ ] **Format de sortie complet** : ajouter ligne vide + entry + exit + path après le hex
+
 - [ ] **Détection zones ouvertes 3×3** (interdit par le sujet)
 
 ### Bugs connus / 已知问题

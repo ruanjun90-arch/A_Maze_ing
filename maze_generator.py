@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/17 17:18:23 by junruan             #+#    #+#            #
-#   Updated: 2026/04/20 21:38:05 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/21 14:08:48 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -47,6 +47,8 @@ class MazeGenerator:
         self._validate_config()
         self.visited: set[tuple[int, int]] = set()
         self.grid = self._create_grid()
+        self.generate()
+        self.path = self._bfs()
 
     def _in_bounds(self, point: tuple[int, int]) -> bool:
         x, y = point
@@ -144,7 +146,13 @@ class MazeGenerator:
         with open(filename, "w") as f:
             for row in maze:
                 row_str = "".join(format(cell, "X") for cell in row)
-                f.write(row_str + "\n")
+                f.write(f"{row_str}\n")
+            f.write("\n")
+            entry_x, entry_y = self.entry
+            f.write(f"{entry_x},{entry_y}\n")
+            exit_x, exit_y = self.exit
+            f.write(f"{exit_x},{exit_y}\n")
+            f.write(f"{self.path_solution()}\n")
 
     def _bfs(self) -> list[tuple[int, int]]:
         queue = deque([self.entry])
@@ -182,4 +190,30 @@ class MazeGenerator:
 
         path.reverse()
         return path
+
+    def path_solution(self) -> str:
+        path = self.path
+        solution = []
+        for i in range (len(path) - 1):
+            x1, y1 = path[i]
+            x2, y2 = path[i + 1]
+
+            dx = x2 - x1
+            dy = y2 - y1
+
+            if dx == 1 and dy == 0:
+                solution.append("E")
+            elif dx == -1 and dy == 0:
+                solution.append("W")
+            elif dx == 0 and dy == 1:
+                solution.append("S")
+            elif dx == 0 and dy == -1:
+                solution.append("N")
+            else:
+                raise ValueError(
+                    f"Non-adjacent cells in path: {path[i]} -> {path[i+1]}"
+                )
+
+        solution_str = "".join(solution)
+        return solution_str
 
