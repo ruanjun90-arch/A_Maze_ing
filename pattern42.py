@@ -33,6 +33,12 @@ PATTERN_HEIGHT = len(FOUR)
 PATTERN_WIDTH = len(FOUR[0]) + SPACING + len(TWO[0])
 
 def get_42_cells(maze_width: int, maze_height: int) -> set[tuple[int, int]]:
+    """
+    Return the coordinates of the centered sealed cells forming the '42'.
+
+    Raises:
+        ValueError: If the maze is too small to contain the pattern.
+    """
     if maze_width < PATTERN_WIDTH or maze_height < PATTERN_HEIGHT:
         raise ValueError("Maze too small to contain '42' pattern")
 
