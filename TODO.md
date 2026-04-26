@@ -10,14 +10,14 @@
 | Module | Responsable | Avancement | Status |
 |---|---|---|---|
 | `config_parser.py` | 🧑‍💻 Yoan | 0 / 6 | 🔴 À faire |
-| `a_maze_ing.py` (glue) | 👩‍💻 Junruan | 0 / 5 | 🔴 À faire |
+| `a_maze_ing.py` (glue) | 👩‍💻 Junruan | 2 / 5 | 🟡 En cours |
 | `maze_generator.py` — génération | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
 | `maze_generator.py` — sortie + BFS + validation | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
 | `pattern42.py` | 👩‍💻 Junruan | 1 / 1 | 🟢 Fait |
-| Visualisation (ASCII ou MLX) | ❓ À décider | 0 / 5 | 🔴 À faire |
-| Packaging `mazegen-*.whl` | ❓ À décider | 0 / 3 | 🔴 À faire |
+| Visualisation (MLX et ASCII) | 🧑‍💻 Yoan & 👩‍💻 Junruan | 0 / 5 | 🟡 En cours |
+| Packaging `mazegen-*.whl` | 👩‍💻 Junruan | 0 / 3 | 🔴 À faire |
 | `README.md` | 🤝 Les deux | 0 / 6 | 🔴 À faire |
-| `Makefile` | ❓ À décider | 0 / 5 | 🔴 À faire |
+| `Makefile` | 🧑‍💻 Yoan | 0 / 5 | 🔴 À faire |
 
 **Légende / 图例** : 🟢 Fait / 完成 &nbsp;&nbsp; 🟡 En cours / 进行中 &nbsp;&nbsp; 🔴 À faire / 待办 &nbsp;&nbsp; ⚠️ Bloqué / 卡住
 
@@ -77,7 +77,7 @@
 
 ---
 
-## 📦 Module 5 — Packaging `mazegen-*.whl` (à répartir)
+## 📦 Module 5 — Packaging `mazegen-*.whl` (Junruan)
 
 - [ ] `pyproject.toml` ou `setup.py`
 - [ ] Construction `.whl` ou `.tar.gz`
@@ -97,7 +97,7 @@
 
 ---
 
-## 🔨 Module 7 — `Makefile`
+## 🔨 Module 7 — `Makefile` (Yoan)
 
 - [ ] `install` — installer les dépendances
 - [ ] `run` — lancer le script principal
@@ -112,10 +112,6 @@
 - [ ] Type d'exception : `ValueError` natif ou `ConfigError` custom ?
 - [ ] Clés inconnues dans config : ignorer, warn, ou raise ?
 - [ ] Validation du chemin `OUTPUT_FILE` : côté parser ou generator ?
-- [ ] Visualisation : ASCII ou MLX ? Qui code ?
-- [ ] Packaging : qui code ?
-- [ ] Makefile : qui code ?
-- [ ] Stratégie Git : branches par module ? Pull requests ? Reviews ?
 
 ---
 
