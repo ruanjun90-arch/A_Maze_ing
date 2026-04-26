@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+# ########################################################################### #
+#   shebang: 1                                                                #
+#                                                          :::      ::::::::  #
+#   config_parser.py                                     :+:      :+:    :+:  #
+#                                                      +:+ +:+         +:+    #
+#   By: yoantoin <yoantoin@student.42.fr>            +#+  +:+       +#+       #
+#                                                  +#+#+#+#+#+   +#+          #
+#   Created: 2026/04/26 17:31:44 by yoantoin            #+#    #+#            #
+#   Updated: 2026/04/26 17:31:49 by yoantoin           ###   ########.fr      #
+#                                                                             #
+# ########################################################################### #
+
+
+from __future__ import annotations
+
+
+def _parse_bool(value: str) -> bool:
+    normalized = value.strip().lower()
+    if normalized in {"true", "1", "yes", "y", "on"}:
+        return True
+    if normalized in {"false", "0", "no", "n", "off"}:
+        return False
+    raise ValueError(f"invalid boolean value: {value!r}")
+
+
+def _parse_point(value: str, key: str) -> tuple[int, int]:
+    parts = [part.strip() for part in value.split(",")]
+    if len(parts) != 2 or not parts[0] or not parts[1]:
+        raise ValueError(f"{key} must be in the form x,y")
+
+    try:
+        x = int(parts[0])
+        y = int(parts[1])
+    except ValueError as exc:
+        raise ValueError(f"{key} must contain two integers") from exc
+
+    return x, y
+
+
+def parse_config(path: str) -> dict[str, object]:
+    """Read and validate a maze configuration file."""
+
+    raw_values: dict[str, str] = {}
+    allowed_keys = {
+        "WIDTH",
+        "HEIGHT",
+        "ENTRY",
+        "EXIT",
+        "OUTPUT_FILE",
+        "PERFECT",
+        "SEED",
+    }
+
+    with open(path, "r", encoding="utf-8") as file:
+        for line_number, raw_line in enumerate(file, start=1):
+            line = raw_line.strip()
+
+            if not line or line.startswith("#"):
+                continue
+
+            if "=" not in line:
+                raise ValueError(f"line {line_number}: expected KEY=VALUE")
+
+            key, value = line.split("=", 1)
+            key = key.strip().upper()
+            value = value.strip()
+
+            if key not in allowed_keys:
+                raise ValueError(f"line {line_number}: unknown key {key!r}")
+            if not value:
+                raise ValueError(f"line {line_number}: {key} cannot be empty")
+            if key in raw_values:
+                raise ValueError(f"line {line_number}: duplicate key {key!r}")
+
+            raw_values[key] = value
+
+    required_keys = {
+        "WIDTH",
+        "HEIGHT",
+        "ENTRY",
+        "EXIT",
+        "OUTPUT_FILE",
+        "PERFECT",
+    }
+    missing = sorted(required_keys - raw_values.keys())
+    if missing:
+        raise ValueError(f"missing required config keys: {', '.join(missing)}")
+
+    try:
+        width = int(raw_values["WIDTH"])
+    except ValueError as exc:
+        raise ValueError("WIDTH must be an integer") from exc
+    if width <= 0:
+        raise ValueError("WIDTH must be greater than 0")
+
+    try:
+        height = int(raw_values["HEIGHT"])
+    except ValueError as exc:
+        raise ValueError("HEIGHT must be an integer") from exc
+    if height <= 0:
+        raise ValueError("HEIGHT must be greater than 0")
+
+    entry = _parse_point(raw_values["ENTRY"], "ENTRY")
+    exit_ = _parse_point(raw_values["EXIT"], "EXIT")
+
+    if not (0 <= entry[0] < width and 0 <= entry[1] < height):
+        raise ValueError("ENTRY must be inside the maze bounds")
+    if not (0 <= exit_[0] < width and 0 <= exit_[1] < height):
+        raise ValueError("EXIT must be inside the maze bounds")
+    if entry == exit_:
+        raise ValueError("ENTRY and EXIT must be different")
+
+    output_file = raw_values["OUTPUT_FILE"]
+    perfect = _parse_bool(raw_values["PERFECT"])
+
+    config: dict[str, object] = {
+        "width": width,
+        "height": height,
+        "entry": entry,
+        "exit": exit_,
+        "output_file": output_file,
+        "perfect": perfect,
+    }
+
+    if "SEED" in raw_values:
+        try:
+            config["seed"] = int(raw_values["SEED"])
+        except ValueError as exc:
+            raise ValueError("SEED must be an integer") from exc
+
+    return config

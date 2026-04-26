@@ -4,19 +4,38 @@
 #                                                          :::      ::::::::  #
 #   a_maze_ing.py                                        :+:      :+:    :+:  #
 #                                                      +:+ +:+         +:+    #
-#   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
+#   By: yoantoin <yoantoin@student.42.fr>            +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/18 17:04:40 by junruan             #+#    #+#            #
-#   Updated: 2026/04/21 17:17:52 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/26 17:31:56 by yoantoin           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
+import sys
+
+from config_parser import parse_config
 from maze_generator import MazeGenerator
 
-def main()->None:
-    maze = MazeGenerator(20, 15, (0, 0), (19,14), False, 42)
-    maze.generate()
-    maze.save_to_file("output_maze.txt")
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        print(f"Usage: {sys.argv[0]} <config_file>")
+        raise SystemExit(1)
+
+    try:
+        config = parse_config(sys.argv[1])
+        maze = MazeGenerator(
+            config["width"],
+            config["height"],
+            config["entry"],
+            config["exit"],
+            config["perfect"],
+            config.get("seed", 42),
+        )
+        maze.save_to_file(config["output_file"])
+    except (OSError, ValueError) as exc:
+        print(f"Error: {exc}")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
