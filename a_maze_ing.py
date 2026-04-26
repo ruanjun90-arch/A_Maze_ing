@@ -7,17 +7,63 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/18 17:04:40 by junruan             #+#    #+#            #
-#   Updated: 2026/04/21 17:17:52 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/26 21:47:22 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
-from maze_generator import MazeGenerator
+#!/usr/bin/env python3
+import sys
+import os
+# 确保你的目录结构正确，或者将此脚本放在包的根目录下
+from mazegen.maze_generator import MazeGenerator
+from mazegen.writer import save_to_file
 
-def main()->None:
-    maze = MazeGenerator(20, 15, (0, 0), (19,14), False, 42)
-    maze.generate()
-    maze.save_to_file("output_maze.txt")
+def main():
+    # 模拟 PDF 要求的配置参数
+    # 你也可以稍后改为 sys.argv[1] 从文件读取
+    config = {
+        "WIDTH": 10,
+        "HEIGHT": 15,
+        "ENTRY": (0, 0),
+        "EXIT": (9, 14),
+        "PERFECT": True,
+        "SEED": 42,
+        "OUTPUT_FILE": "test_maze.txt"
+    }
 
+    print(f" Testing Maze Generation ({config['WIDTH']}x{config['HEIGHT']}) ")
+
+    try:
+        # 1. 初始化生成器 (内部会自动调用 generate() 和 solve_bfs)
+        generator = MazeGenerator(
+            width=config["WIDTH"],
+            height=config["HEIGHT"],
+            entry=config["ENTRY"],
+            exit_=config["EXIT"],
+            perfect=config["PERFECT"],
+            seed=config["SEED"]
+        )
+
+        # 2. 获取解路径字符串
+        solution_str = generator.path_solution()
+        print(f"Path found! Length: {len(solution_str)} steps.")
+
+        # 3. 调用你的 writer 模块保存文件
+        save_to_file(
+            config["OUTPUT_FILE"],
+            generator.grid,
+            config["ENTRY"],
+            config["EXIT"],
+            solution_str
+        )
+
+        print(f"Success! Maze saved to {config['OUTPUT_FILE']}")
+        print("Check the file to see the hex grid and solution.")
+
+    except Exception as e:
+        print(f"Error during execution: {e}")
+        # 如果是因为 3x3 校验失败，这里会捕获到 ValueError
+        sys.exit(1)
 
 if __name__ == "__main__":
     main()
