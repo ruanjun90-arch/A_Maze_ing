@@ -13,8 +13,8 @@
 
 import sys
 
-from config_parser import parse_config
-from maze_generator import MazeGenerator
+from mazegen.config_parser import parse_config
+from mazegen.maze_generator import MazeGenerator
 
 
 def main() -> None:
