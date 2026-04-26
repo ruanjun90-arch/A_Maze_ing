@@ -15,6 +15,7 @@ import sys
 
 from mazegen.config_parser import parse_config
 from mazegen.maze_generator import MazeGenerator
+from mazegen.writer import save_to_file
 
 
 def main() -> None:
@@ -32,7 +33,13 @@ def main() -> None:
             config["perfect"],
             config.get("seed", 42),
         )
-        maze.save_to_file(config["output_file"])
+        save_to_file(
+            config["output_file"],
+            maze.grid,
+            config["entry"],
+            config["exit"],
+            maze.path_solution(),
+        )
     except (OSError, ValueError) as exc:
         print(f"Error: {exc}")
         raise SystemExit(1)
