@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/18 17:04:40 by junruan             #+#    #+#            #
-#   Updated: 2026/04/26 21:47:22 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/26 22:40:01 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -22,12 +22,12 @@ def main():
     # 模拟 PDF 要求的配置参数
     # 你也可以稍后改为 sys.argv[1] 从文件读取
     config = {
-        "WIDTH": 10,
-        "HEIGHT": 15,
+        "WIDTH": 40,
+        "HEIGHT": 40,
         "ENTRY": (0, 0),
-        "EXIT": (9, 14),
+        "EXIT": (39, 39),
         "PERFECT": True,
-        "SEED": 42,
+        "SEED": 89,
         "OUTPUT_FILE": "test_maze.txt"
     }
 
