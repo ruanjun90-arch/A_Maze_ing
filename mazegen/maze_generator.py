@@ -7,40 +7,51 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/17 17:18:23 by junruan             #+#    #+#            #
-#   Updated: 2026/04/21 17:12:11 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/26 21:45:02 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import random
-from collections import deque
-from pattern42 import get_42_cells
-
-NORTH = 1
-EAST = 2
-SOUTH = 4
-WEST = 8
-ALL_WALLS = NORTH | EAST | SOUTH | WEST
-
-DX = {NORTH: 0, EAST: 1, SOUTH: 0, WEST: -1}
-DY = {NORTH: -1, EAST: 0, SOUTH: 1, WEST: 0}
-DIRECTIONS = [NORTH, EAST, SOUTH, WEST]
-OPPOSITE = {NORTH: SOUTH, EAST: WEST, SOUTH: NORTH, WEST: EAST}
+from mazegen.constants import ALL_WALLS
+from mazegen.constants import DX, DY, DIRECTIONS, OPPOSITE
+from mazegen.pattern42 import get_42_cells
+from mazegen.solver import solve_bfs, path_to_directions
+from mazegen.validator import has_3x3_open_area
 
 
 class MazeGenerator:
+    """Generate and represent a rectangular maze.
+
+    The maze is represented as a 2D list of integers where each bit
+    encodes the presence of a wall (see module-level constants).
+
+    Args:
+        width: Maze width in cells.
+        height: Maze height in cells.
+        entry: (x, y) coordinate of the entry cell.
+        exit: (x, y) coordinate of the exit cell.
+        perfect: If True, generate a perfect maze (no loops).
+        seed: Optional random seed for reproducible mazes.
+
+    Attributes:
+        grid: 2D list[int] containing wall bitmasks for each cell.
+        visited: Set of coordinates that were visited/seeded as sealed.
+        path: List of coordinates forming a BFS path from entry to exit.
+        sealed: Set of coordinates that must remain sealed (e.g., '42').
+    """
     def __init__(
         self,
         width: int,
         height: int,
         entry: tuple[int, int],
-        exit: tuple[int, int],
+        exit_: tuple[int, int],
         perfect: bool,
         seed: int | None = None,
     ) -> None:
         self.width = width
         self.height = height
         self.entry = entry
-        self.exit = exit
+        self.exit_ = exit_
         self.perfect = perfect
         self.seed = seed
 
@@ -48,23 +59,42 @@ class MazeGenerator:
         self.visited: set[tuple[int, int]] = set()
         self.grid = self._create_grid()
         self.generate()
-        self.path = self._bfs()
+        self.path = solve_bfs(self.grid, self.entry, self.exit_)
 
     def _in_bounds(self, point: tuple[int, int]) -> bool:
+        """Return True if ``point`` is inside the maze bounds.
+
+        Args:
+            point: Tuple of (x, y).
+
+        Returns:
+            True if the coordinates are within [0, width) x [0, height).
+        """
+
         x, y = point
         return 0 <= x < self.width and 0 <= y < self.height
 
     def _validate_config(self) -> None:
+        """
+        Validate constructor parameters and raise ``ValueError`` on errors.
+        """
+
         if self.width <= 0 or self.height <= 0:
             raise ValueError("width and height should be a positive value")
         if not self._in_bounds(self.entry):
             raise ValueError("entry is not inside the maze bounds")
-        if not self._in_bounds(self.exit):
+        if not self._in_bounds(self.exit_):
             raise ValueError("exit is not inside the maze bounds")
-        if self.entry == self.exit:
+        if self.entry == self.exit_:
             raise ValueError("entry and exit should be different")
 
     def _create_grid(self) -> list[list[int]]:
+        """Create and return an initial grid filled with all walls.
+
+        Returns:
+            A height x width 2D list where every cell has all walls set.
+        """
+
         maze: list[list[int]] = []
 
         for _ in range(self.height):
@@ -76,6 +106,18 @@ class MazeGenerator:
         return maze
 
     def _remove_wall(self, x: int, y: int, direction: int) -> None:
+        """Remove the wall between cell (x, y) and its neighbor.
+
+        Args:
+            x: X coordinate of the source cell.
+            y: Y coordinate of the source cell.
+            direction: One of NORTH/EAST/SOUTH/WEST indicating which wall
+                to remove from the source cell towards the neighbor.
+
+        Raises:
+            ValueError: If the neighbor cell is out of bounds.
+        """
+
         nx = x + DX[direction]
         ny = y + DY[direction]
 
@@ -86,6 +128,16 @@ class MazeGenerator:
         self.grid[ny][nx] &= ~OPPOSITE[direction]
 
     def _get_unvisited_neighbors(self, x: int, y: int) -> list[int]:
+        """Return a list of directions that lead to unvisited neighbor cells.
+
+        Args:
+            x: X coordinate of the current cell.
+            y: Y coordinate of the current cell.
+
+        Returns:
+            A list of direction constants for neighbors not yet visited.
+        """
+
         neighbors: list[int] = []
 
         for direction in DIRECTIONS:
@@ -99,6 +151,11 @@ class MazeGenerator:
         return neighbors
 
     def _carve(self, x: int, y: int) -> None:
+        """Recursively carve passages starting from cell (x, y).
+
+        This implements a randomized depth-first search carving algorithm.
+        """
+
         self.visited.add((x, y))
         unvisited = self._get_unvisited_neighbors(x, y)
         random.shuffle(unvisited)
@@ -110,6 +167,20 @@ class MazeGenerator:
                 self._carve(nx, ny)
 
     def generate(self) -> list[list[int]]:
+        """Generate the maze and return the grid.
+
+        The method seeds the RNG if requested, applies a centered '42'
+        sealed pattern if available, performs carving, optionally adds
+        loops and validates the resulting maze for forbidden patterns.
+
+        Returns:
+            The generated grid as a 2D list of wall bitmasks.
+
+        Raises:
+            ValueError: If the '42' pattern overlaps entry/exit or a
+                forbidden 3x3 open area is produced.
+        """
+
         if self.seed is not None:
             random.seed(self.seed)
 
@@ -118,7 +189,7 @@ class MazeGenerator:
         except ValueError as e:
             print(f"Error: '42' pattern skipped - {e}")
             self.sealed = set()
-        if self.entry in self.sealed or self.exit in self.sealed:
+        if self.entry in self.sealed or self.exit_ in self.sealed:
             raise ValueError("'42' pattern overlaps entry or exit")
         self.visited.update(self.sealed)
 
@@ -127,12 +198,17 @@ class MazeGenerator:
         if not self.perfect:
             self._add_loops()
 
-        if self.has_3x3_open_area():
+        if has_3x3_open_area(self.grid):
             raise ValueError("Maze contains a forbidden 3x3 open area")
 
         return self.grid
 
     def _add_loops(self) -> None:
+        """Randomly remove additional walls to create loops.
+
+        This modifies the grid in-place. Sealed cells are preserved.
+        """
+
         num_extra = int(self.height * self.width * 0.1)
 
         for _ in range(num_extra):
@@ -147,99 +223,13 @@ class MazeGenerator:
                 if self.grid[y][x] & direction:
                     self._remove_wall(x, y, direction)
 
-    def has_3x3_open_area(self) -> bool:
-        for y in range(self.height - 2):
-            for x in range(self.width - 2):
-                all_open = True
-                for dy in range(3):
-                    for dx in range(3):
-                        cell_x = x + dx
-                        cell_y = y + dy
-                        if dx < 2:
-                            if self.grid[cell_y][cell_x] & EAST:
-                                all_open = False
-                                break
-                        if dy < 2:
-                            if self.grid[cell_y][cell_x] & SOUTH:
-                                all_open = False
-                if all_open:
-                    return True
-
-        return False
-
-    def save_to_file(self, filename: str) -> None:
-        maze = self.grid
-        with open(filename, "w") as f:
-            for row in maze:
-                row_str = "".join(format(cell, "X") for cell in row)
-                f.write(f"{row_str}\n")
-            f.write("\n")
-            entry_x, entry_y = self.entry
-            f.write(f"{entry_x},{entry_y}\n")
-            exit_x, exit_y = self.exit
-            f.write(f"{exit_x},{exit_y}\n")
-            f.write(f"{self.path_solution()}\n")
-
-    def _bfs(self) -> list[tuple[int, int]]:
-        queue = deque([self.entry])
-        visited = {self.entry}
-        parent: dict[tuple[int, int], tuple[int, int] | None] = {
-            self.entry: None
-        }
-        while queue:
-            current = queue.popleft()
-            if current == self.exit:
-                break
-            x, y = current
-            for direction in DIRECTIONS:
-                if self.grid[y][x] & direction:
-                    continue
-
-                nx = x + DX[direction]
-                ny = y + DY[direction]
-
-                if (nx, ny) in visited:
-                    continue
-
-                visited.add((nx, ny))
-                parent[(nx, ny)] = current
-                queue.append((nx, ny))
-
-        if self.exit not in parent:
-            raise ValueError("Exit is not reachable from entry")
-
-        path = []
-        node: tuple[int, int] | None = self.exit
-        while node is not None:
-            path.append(node)
-            node = parent[node]
-
-        path.reverse()
-        return path
-
     def path_solution(self) -> str:
-        path = self.path
-        solution = []
-        for i in range (len(path) - 1):
-            x1, y1 = path[i]
-            x2, y2 = path[i + 1]
+        """Return the computed BFS solution as a directions string.
 
-            dx = x2 - x1
-            dy = y2 - y1
+        Returns:
+            str: Concatenated direction letters (e.g. 'NESW') representing
+                the path from `entry` to `exit` previously computed by
+                `solve_bfs` during generation.
+        """
 
-            if dx == 1 and dy == 0:
-                solution.append("E")
-            elif dx == -1 and dy == 0:
-                solution.append("W")
-            elif dx == 0 and dy == 1:
-                solution.append("S")
-            elif dx == 0 and dy == -1:
-                solution.append("N")
-            else:
-                raise ValueError(
-                    f"Non-adjacent cells in path: {path[i]} -> {path[i+1]}"
-                )
-
-        solution_str = "".join(solution)
-        return solution_str
-
+        return path_to_directions(self.path)

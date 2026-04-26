@@ -4,10 +4,10 @@
 #                                                          :::      ::::::::  #
 #   a_maze_ing.py                                        :+:      :+:    :+:  #
 #                                                      +:+ +:+         +:+    #
-#   By: yoantoin <yoantoin@student.42.fr>            +#+  +:+       +#+       #
+#   By: yoantoin <yoantoin@student.42luxembourg.lu   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/18 17:04:40 by junruan             #+#    #+#            #
-#   Updated: 2026/04/26 17:31:56 by yoantoin           ###   ########.fr      #
+#   Updated: 2026/04/26 23:07:59 by yoantoin           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
