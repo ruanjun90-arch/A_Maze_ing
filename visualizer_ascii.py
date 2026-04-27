@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/27 08:50:23 by juruan              #+#    #+#            #
-#   Updated: 2026/04/27 16:53:36 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/27 18:42:12 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -53,13 +53,16 @@ def maze_to_ascii(
 
     path_set = set(path or [])
 
-    if (gx, gy) == entry:
-        char = 'S'
-    elif (gx, gy) == exit_:
-        char = 'E'
-    elif (gx, gy) in path_set:
-        char = '.'
-    else:
-        char = ' '
+    for gy in range(H):
+        for gx in range(W):
+            if (gx, gy) == entry:
+                char = 'S'
+            elif (gx, gy) == exit_:
+                char = 'E'
+            elif (gx, gy) in path_set:
+                char = '.'
+            else:
+                char = ' '
+            canvas[2 * gy + 1][4 * gx + 2] = char
 
     return '\n'.join(''.join(row) for row in canvas)

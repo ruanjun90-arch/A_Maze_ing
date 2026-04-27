@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/18 17:04:40 by junruan             #+#    #+#            #
-#   Updated: 2026/04/27 16:54:44 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/27 18:40:07 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -15,6 +15,7 @@ import sys
 
 from mazegen.config_parser import parse_config
 from mazegen.maze_generator import MazeGenerator
+from mazegen.solver import solve_bfs
 from mazegen.writer import save_to_file
 from visualizer_ascii import maze_to_ascii
 
@@ -36,22 +37,24 @@ def main() -> None:
             config.get("seed", 42),
         )
 
-        path = maze.path_solution()
+        path_str = maze.path_solution()
 
         save_to_file(
             config["output_file"],
             maze.grid,
             config["entry"],
             config["exit"],
-            path,
+            path_str,
         )
+
+        path = solve_bfs(maze.grid, config["entry"], config["exit"])
 
         print(
             maze_to_ascii(
                 maze.grid,
                 config["entry"],
                 config["exit"],
-                None,
+                path
             )
         )
 

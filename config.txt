@@ -9,6 +9,6 @@ EXIT=9,14
 # Output filename
 OUTPUT_FILE=maze.txt
 # Is the maze perfect?
-PERFECT=False
+PERFECT=True
 # Seed for regeneration
-Seed=42
+Seed=24
