@@ -9,7 +9,7 @@
 
 | Module | Responsable | Avancement | Status |
 |---|---|---|---|
-| `config_parser.py` | 🧑‍💻 Yoan | 0 / 6 | 🔴 À faire |
+| `config_parser.py` | 🧑‍💻 Yoan | 1 / 6 | 🟡 En cours |
 | `a_maze_ing.py` (glue) | 👩‍💻 Junruan | 2 / 5 | 🟡 En cours |
 | `maze_generator.py` — génération | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
 | `maze_generator.py` — sortie + BFS + validation | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
@@ -80,6 +80,16 @@
 ## 📦 Module 5 — Packaging `mazegen-*.whl` (Junruan)
 
 - [ ] `pyproject.toml` ou `setup.py`
++---+---+---+---+
+|       |   |   |
++---+   +---+---+
+|   |       |   |
++---+---+   +---+
+|   |   |       |
++---+---+---+---+
+
+3 x 4
+
 - [ ] Construction `.whl` ou `.tar.gz`
 - [ ] Tester l'installation dans un `venv` frais
 - [ ] Qui code ce module ?
@@ -122,3 +132,20 @@
 **2026-04-20** :
 - Première ébauche de la répartition proposée par Junruan
 - En attente du retour de Yoan sur le contrat d'interface
+
+
+```
+0   1   2   3   4
++---+---+---+---+ row 1
+|   |   |   |   | row 2
++---+---+---+---+ row 3
+|   |   |   |   | row 4
++---+---+---+---+ row 5
+|   |   |   |   | row 6
++---+---+---+---+ row 7
+|   |   |   |   | row 8
++---+---+---+---+ row 9
+0123456789......17
+```
+- f(H) = 2H + 1
+- g(W) = 4W + 1
