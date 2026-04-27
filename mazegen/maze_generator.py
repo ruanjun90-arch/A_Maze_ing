@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/17 17:18:23 by junruan             #+#    #+#            #
-#   Updated: 2026/04/26 21:45:02 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/27 21:34:36 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -150,21 +150,34 @@ class MazeGenerator:
 
         return neighbors
 
-    def _carve(self, x: int, y: int) -> None:
+    def _carve(self, start_x: int, start_y: int) -> None:
         """Recursively carve passages starting from cell (x, y).
 
         This implements a randomized depth-first search carving algorithm.
         """
 
-        self.visited.add((x, y))
-        unvisited = self._get_unvisited_neighbors(x, y)
-        random.shuffle(unvisited)
-        for direction in unvisited:
-            nx = x + DX[direction]
-            ny = y + DY[direction]
-            if (nx, ny) not in self.visited:
-                self._remove_wall(x, y, direction)
-                self._carve(nx, ny)
+        stack = [(start_x, start_y)]
+        self.visited.add((start_x, start_y))
+
+        while stack:
+            x, y = stack[-1]
+            unvisited = self._get_unvisited_neighbors(x, y)
+            random.shuffle(unvisited)
+
+            carved = False
+
+            for direction in unvisited:
+                nx = x + DX[direction]
+                ny = y + DY[direction]
+                if (nx, ny) not in self.visited:
+                    self._remove_wall(x, y, direction)
+                    self.visited.add((nx, ny))
+                    stack.append((nx, ny))
+                    carved = True
+                    break
+
+            if not carved:
+                stack.pop()
 
     def generate(self) -> list[list[int]]:
         """Generate the maze and return the grid.
@@ -217,11 +230,12 @@ class MazeGenerator:
             direction = random.choice(DIRECTIONS)
             nx = x + DX[direction]
             ny = y + DY[direction]
+            if not (0 <= nx < self.width and 0 <= ny < self.height):
+                continue
             if (x, y) in self.sealed or (nx, ny) in self.sealed:
                 continue
-            if 0 <= nx < self.width and 0 <= ny < self.height:
-                if self.grid[y][x] & direction:
-                    self._remove_wall(x, y, direction)
+            if self.grid[y][x] & direction:
+                self._remove_wall(x, y, direction)
 
     def path_solution(self) -> str:
         """Return the computed BFS solution as a directions string.

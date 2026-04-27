@@ -60,16 +60,14 @@
 - [x] **Conversion du chemin** en chaîne `N/E/S/W`
 - [x] **Format de sortie complet** : ajouter ligne vide + entry + exit + path après le hex
 - [x] **Détection zones ouvertes 3×3** (interdit par le sujet)
-
-### Bugs connus / 已知问题
-- [ ] `_carve` récursif → risque `RecursionError` sur gros labyrinthes. À surveiller. / 递归深度问题，先记着
+- [x] `_carve` récursif → risque `RecursionError` sur gros labyrinthes. À surveiller. / 递归深度问题，先记着
 
 ---
 
 ## 🎨 Module 4 — Visualisation (à répartir)
 
 **Choix à faire ensemble** :
-- [ ] ASCII terminal **ou** MiniLibX ?
+- [ ] ASCII terminal ** et ** MiniLibX ?
 - [ ] Afficher murs, entry, exit, chemin
 - [ ] Interaction : régénérer, afficher/cacher chemin, changer couleurs
 - [ ] Affichage spécial du motif « 42 » (optionnel)

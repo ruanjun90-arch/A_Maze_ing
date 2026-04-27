@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/18 17:04:40 by junruan             #+#    #+#            #
-#   Updated: 2026/04/27 18:40:07 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/27 22:27:02 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -47,14 +47,17 @@ def main() -> None:
             path_str,
         )
 
+        show_path = True
         path = solve_bfs(maze.grid, config["entry"], config["exit"])
 
+        pattern_cells = maze.sealed
         print(
             maze_to_ascii(
                 maze.grid,
                 config["entry"],
                 config["exit"],
-                path
+                path if show_path else None,
+                pattern_cells=pattern_cells
             )
         )
 
