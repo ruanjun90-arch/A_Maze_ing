@@ -4,15 +4,16 @@
 #                                                          :::      ::::::::  #
 #   config_parser.py                                     :+:      :+:    :+:  #
 #                                                      +:+ +:+         +:+    #
-#   By: yoantoin <yoantoin@student.42.fr>            +#+  +:+       +#+       #
+#   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/26 17:31:44 by yoantoin            #+#    #+#            #
-#   Updated: 2026/04/26 17:31:49 by yoantoin           ###   ########.fr      #
+#   Updated: 2026/04/27 16:50:06 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 
 from __future__ import annotations
+from typing import Any
 
 
 def _parse_bool(value: str) -> bool:
@@ -38,7 +39,7 @@ def _parse_point(value: str, key: str) -> tuple[int, int]:
     return x, y
 
 
-def parse_config(path: str) -> dict[str, object]:
+def parse_config(path: str) -> dict[str, Any]:
     """Read and validate a maze configuration file."""
 
     raw_values: dict[str, str] = {}
