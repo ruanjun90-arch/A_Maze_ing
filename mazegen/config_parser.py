@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/26 17:31:44 by yoantoin            #+#    #+#            #
-#   Updated: 2026/04/28 11:26:56 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/28 23:59:41 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -68,11 +68,17 @@ def parse_config(path: str) -> dict[str, Any]:
             value = value.strip()
 
             if key not in allowed_keys:
-                raise ValueError(f"line {line_number}: unknown key {key!r}")
+                raise ValueError(
+                    f"Error: line {line_number}: unknown key {key!r}"
+                )
             if not value:
-                raise ValueError(f"line {line_number}: {key} cannot be empty")
+                raise ValueError(
+                    f"Error: line {line_number}: {key} cannot be empty"
+                )
             if key in raw_values:
-                raise ValueError(f"line {line_number}: duplicate key {key!r}")
+                raise ValueError(
+                    f"Error: line {line_number}: duplicate key {key!r}"
+                )
 
             raw_values[key] = value
 
@@ -86,31 +92,33 @@ def parse_config(path: str) -> dict[str, Any]:
     }
     missing = sorted(required_keys - raw_values.keys())
     if missing:
-        raise ValueError(f"missing required config keys: {', '.join(missing)}")
+        raise ValueError(
+            f"Error: missing required config keys: {', '.join(missing)}"
+        )
 
     try:
         width = int(raw_values["WIDTH"])
     except ValueError as exc:
-        raise ValueError("WIDTH must be an integer") from exc
+        raise ValueError("Error: WIDTH must be an integer") from exc
     if width <= 0:
-        raise ValueError("WIDTH must be greater than 0")
+        raise ValueError("Error: WIDTH must be greater than 0")
 
     try:
         height = int(raw_values["HEIGHT"])
     except ValueError as exc:
-        raise ValueError("HEIGHT must be an integer") from exc
+        raise ValueError("Error: HEIGHT must be an integer") from exc
     if height <= 0:
-        raise ValueError("HEIGHT must be greater than 0")
+        raise ValueError("Error: HEIGHT must be greater than 0")
 
     entry = _parse_point(raw_values["ENTRY"], "ENTRY")
     exit_ = _parse_point(raw_values["EXIT"], "EXIT")
 
     if not (0 <= entry[0] < width and 0 <= entry[1] < height):
-        raise ValueError("ENTRY must be inside the maze bounds")
+        raise ValueError("Error: ENTRY must be inside the maze bounds")
     if not (0 <= exit_[0] < width and 0 <= exit_[1] < height):
-        raise ValueError("EXIT must be inside the maze bounds")
+        raise ValueError("Error: EXIT must be inside the maze bounds")
     if entry == exit_:
-        raise ValueError("ENTRY and EXIT must be different")
+        raise ValueError("Error: ENTRY and EXIT must be different")
 
     output_file = raw_values["OUTPUT_FILE"]
     perfect = _parse_bool(raw_values["PERFECT"])
@@ -128,7 +136,7 @@ def parse_config(path: str) -> dict[str, Any]:
         try:
             config["seed"] = int(raw_values["SEED"])
         except ValueError as exc:
-            raise ValueError("SEED must be an integer") from exc
+            raise ValueError("Error: SEED must be an integer") from exc
     else:
         config["seed"] = None
 

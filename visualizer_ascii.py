@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/27 08:50:23 by juruan              #+#    #+#            #
-#   Updated: 2026/04/28 11:17:09 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/28 12:33:36 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -18,22 +18,23 @@ import random
 def rgb(r: int, g: int, b: int, text: str) -> str:
     return f"\033[38;2;{r};{g};{b}m{text}\033[0m"
 
+
 PALETTES = [
     {
         "wall": (108, 122, 137),
-        "path": (196, 154, 108) #"blue_orange"
+        "path": (196, 154, 108)  # "blue_orange"
     },
     {
         "wall": (176, 122, 122),
-        "path": (122, 143, 122) #"sage_rose"
+        "path": (122, 143, 122)  # "sage_rose"
     },
     {
         "wall": (199, 169, 123),
-        "path": (111, 138, 141) #"purple_yellow"
+        "path": (111, 138, 141)  # "purple_yellow"
     },
     {
         "wall": (111, 143, 139),
-        "path": (196, 138, 122) #"green_peach"
+        "path": (196, 138, 122)  # "green_peach"
     },
 ]
 
