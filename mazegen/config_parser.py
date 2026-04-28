@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/26 17:31:44 by yoantoin            #+#    #+#            #
-#   Updated: 2026/04/27 16:50:06 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/28 11:26:56 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -115,7 +115,7 @@ def parse_config(path: str) -> dict[str, Any]:
     output_file = raw_values["OUTPUT_FILE"]
     perfect = _parse_bool(raw_values["PERFECT"])
 
-    config: dict[str, object] = {
+    config: dict[str, Any] = {
         "width": width,
         "height": height,
         "entry": entry,
@@ -129,5 +129,7 @@ def parse_config(path: str) -> dict[str, Any]:
             config["seed"] = int(raw_values["SEED"])
         except ValueError as exc:
             raise ValueError("SEED must be an integer") from exc
+    else:
+        config["seed"] = None
 
     return config

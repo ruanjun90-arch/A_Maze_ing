@@ -9,12 +9,12 @@
 
 | Module | Responsable | Avancement | Status |
 |---|---|---|---|
-| `config_parser.py` | 🧑‍💻 Yoan | 1 / 6 | 🟡 En cours |
-| `a_maze_ing.py` (glue) | 👩‍💻 Junruan | 2 / 5 | 🟡 En cours |
+| `config_parser.py` | 🧑‍💻 Yoan | 6 / 6 | 🟢 Fait |
+| `a_maze_ing.py` (glue) | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait |
 | `maze_generator.py` — génération | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
 | `maze_generator.py` — sortie + BFS + validation | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
 | `pattern42.py` | 👩‍💻 Junruan | 1 / 1 | 🟢 Fait |
-| Visualisation (MLX et ASCII) | 🧑‍💻 Yoan & 👩‍💻 Junruan | 0 / 5 | 🟡 En cours |
+| Visualisation (MLX et ASCII) | 🧑‍💻 Yoan & 👩‍💻 Junruan | 2 / 5 | 🟡 En cours |
 | Packaging `mazegen-*.whl` | 👩‍💻 Junruan | 0 / 3 | 🔴 À faire |
 | `README.md` | 🤝 Les deux | 0 / 6 | 🔴 À faire |
 | `Makefile` | 🧑‍💻 Yoan | 0 / 5 | 🔴 À faire |
@@ -38,11 +38,11 @@
 
 ## 🔌 Module 2 — `a_maze_ing.py` (Junruan)
 
-- [ ] Récupérer `config.txt` depuis `sys.argv`
-- [ ] Appeler `parse_config()` (module de Yoan)
-- [ ] Instancier `MazeGenerator` et appeler `generate()`
-- [ ] Appeler `save_to_file()`
-- [ ] Bloc `try/except` global avec messages d'erreur propres et `sys.exit(1)`
+- [x] Récupérer `config.txt` depuis `sys.argv`
+- [x] Appeler `parse_config()` (module de Yoan)
+- [x] Instancier `MazeGenerator` et appeler `generate()`
+- [x] Appeler `save_to_file()`
+- [x] Bloc `try/except` global avec messages d'erreur propres et `sys.exit(1)`
 
 ---
 
@@ -71,7 +71,7 @@
 - [ ] Afficher murs, entry, exit, chemin
 - [ ] Interaction : régénérer, afficher/cacher chemin, changer couleurs
 - [ ] Affichage spécial du motif « 42 » (optionnel)
-- [ ] Qui code ce module ?
+
 
 ---
 
@@ -114,36 +114,3 @@
 - [ ] `clean` — supprimer `__pycache__`, `.mypy_cache`
 
 ---
-
-## 🤝 Décisions à prendre ensemble / 需要共同决定的事
-
-- [ ] Type d'exception : `ValueError` natif ou `ConfigError` custom ?
-- [ ] Clés inconnues dans config : ignorer, warn, ou raise ?
-- [ ] Validation du chemin `OUTPUT_FILE` : côté parser ou generator ?
-
----
-
-## 💬 Notes de sync / 同步笔记
-
-*(À remplir après chaque sync / 每次同步后填写)*
-
-**2026-04-20** :
-- Première ébauche de la répartition proposée par Junruan
-- En attente du retour de Yoan sur le contrat d'interface
-
-
-```
- 0   1   2   3   4
-0+---+---+---+---+ row 1
-1|   |   |   |   | row 2
-2+---+---+---+---+ row 3
-3|   |   |   |   | row 4
-4+---+---+---+---+ row 5
-5|   |   |   |   | row 6
-6+---+---+---+---+ row 7
-7|   |   |   |   | row 8
-8+---+---+---+---+ row 9
- 0123456789......17
-```
-- f(H) = 2H + 1
-- g(W) = 4W + 1

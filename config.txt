@@ -1,14 +1,14 @@
 # Maze width (number of cells)
-WIDTH=25
+WIDTH=15
 # Maze height
-HEIGHT=25
+HEIGHT=15
 # Entry coordinates (x,y)
 ENTRY=0,0
 # Exit coordinates (x,y)
-EXIT=18,24
+EXIT=7,14
 # Output filename
 OUTPUT_FILE=maze.txt
 # Is the maze perfect?
 PERFECT=True
 # Seed for regeneration
-Seed=2
+# Seed=42
