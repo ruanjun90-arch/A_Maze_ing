@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/29 13:30:11 by junruan             #+#    #+#            #
-#   Updated: 2026/04/29 22:32:50 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/29 22:34:49 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -111,6 +111,11 @@ def run_menu(maze: MazeGenerator, config: dict[str, Any]) -> None:
     current_palette = PALETTES[0]
 
     def render() -> None:
+        """Print the current maze with the current palette and path setting.
+
+        Closes over `maze`, `show_path`, and `current_palette` from the
+        enclosing scope so it always reflects the latest state.
+        """
         path = maze.path if show_path else None
         print(maze_to_ascii(
             maze.grid,
