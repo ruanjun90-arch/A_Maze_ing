@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/18 17:04:40 by junruan             #+#    #+#            #
-#   Updated: 2026/04/27 22:27:02 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/29 20:55:16 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -18,6 +18,7 @@ from mazegen.maze_generator import MazeGenerator
 from mazegen.solver import solve_bfs
 from mazegen.writer import save_to_file
 from visualizer_ascii import maze_to_ascii
+from controller import run_menu
 
 
 def main() -> None:
@@ -34,7 +35,7 @@ def main() -> None:
             config["entry"],
             config["exit"],
             config["perfect"],
-            config.get("seed", 42),
+            config["seed"],
         )
 
         path_str = maze.path_solution()
@@ -57,9 +58,12 @@ def main() -> None:
                 config["entry"],
                 config["exit"],
                 path if show_path else None,
-                pattern_cells=pattern_cells
+                pattern_cells=pattern_cells,
+                palette=None
             )
         )
+
+        run_menu(maze, config)
 
     except (OSError, ValueError) as exc:
         print(f"Error: {exc}")
