@@ -7,19 +7,27 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/27 08:50:23 by juruan              #+#    #+#            #
-#   Updated: 2026/04/29 21:46:45 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/29 22:24:46 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
+"""ASCII renderer for the A-Maze-ing project.
+
+Turns a generated maze grid into a colorized ASCII string suitable for
+printing to a true-color terminal. Each logical cell becomes a 4x2 block
+in the output canvas, with walls drawn between cells. Entry and exit are
+marked with hearts, the solution path with dots, and sealed (pattern)
+cells with X markers. Colors are configurable through the PALETTES list.
+"""
+
 from mazegen.constants import NORTH, WEST, EAST, SOUTH
-from typing import Any
-import random
+from typing import Any, cast
 
 
 def rgb(r: int, g: int, b: int, text: str) -> str:
     """Wrap a string with ANSI 24-bit color escape codes.
 
-    Builds an escape sequence so the given text appears in themspecified RGB
+    Builds an escape sequence so the given text appears in the specified RGB
     color when printed to a true-color terminal. The reset code is appended
     so subsequent output is uncolored.
 
@@ -72,15 +80,44 @@ def maze_to_ascii(
     pattern_cells: set[tuple[int, int]] | None = None,
     palette: dict[str, Any] | None = None,
 ) -> str:
+    """Render a maze grid as a colorized ASCII string.
+
+    Each logical cell is expanded to a 4-column by 2-row block on the output
+    canvas, allowing walls (drawn with '=' and '║') and corners ('*') to sit
+    between cells without overlapping. Entry and exit are marked with colored
+    heart glyphs; the solution path (if provided) uses '.' and sealed cells
+    use 'X'. Colors are emitted as ANSI 24-bit escape codes via rgb().
+
+    Args:
+        grid: 2D list indexed as grid[y][x] where each int is a bitmask of
+            wall flags built from NORTH | WEST | EAST | SOUTH. A set bit
+            means the wall on that side of the cell is closed.
+        entry: Coordinates of the entry cell as (x, y). Drawn as a green
+            heart on the canvas.
+        exit_: Coordinates of the exit cell as (x, y). Drawn as a red heart.
+            The trailing underscore avoids shadowing Python's built-in exit.
+        path: Optional list of (x, y) coordinates forming the solution path
+            from entry to exit. If None, no path is drawn.
+        pattern_cells: Optional set of (x, y) coordinates marking sealed
+            cells (cells closed off from traversal). Drawn as 'X'.
+        palette: Optional dict with keys 'wall', 'path', 'pattern', each
+            mapping to a (r, g, b) tuple. Defaults to PALETTES[0] when None.
+
+    Returns:
+        A multi-line string with embedded ANSI escape codes, ready to be
+        printed. Renders correctly only in terminals supporting 24-bit
+        truecolor; in other terminals the escape sequences may show as
+        literal characters.
+    """
     H = len(grid)
     W = len(grid[0])
 
     if palette is None:
         palette = PALETTES[0]
 
-    wall: tuple[int, int, int] = palette["wall"]
-    path_color: tuple[int, int, int] = palette["path"]
-    pattern_color: tuple[int, int, int] = palette["pattern"]
+    wall = cast(tuple[int, int, int], palette["wall"])
+    path_color = cast(tuple[int, int, int], palette["path"])
+    pattern_color = cast(tuple[int, int, int], palette["pattern"])
 
     canvas_rows = 2 * H + 1
     canvas_cols = 4 * W + 1

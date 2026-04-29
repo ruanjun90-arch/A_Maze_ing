@@ -7,9 +7,16 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/29 13:30:11 by junruan             #+#    #+#            #
-#   Updated: 2026/04/29 21:41:38 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/29 22:32:50 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
+
+"""Interactive controller for the A-Maze-ing project.
+
+Drives the user-facing menu loop: regenerating mazes, toggling the
+solution path overlay, switching between color themes, and quitting.
+Each menu action re-renders the maze through visualizer_ascii.maze_to_ascii.
+"""
 
 from typing import Any
 from mazegen.maze_generator import MazeGenerator
@@ -19,8 +26,13 @@ from visualizer_ascii import maze_to_ascii, PALETTES
 
 PALETTE_NAMES = ["blue_orange", "sage_rose", "purple_yellow", "green_peach"]
 
+
 def print_menu() -> None:
-    """Print the interactive menu options to the terminal."""
+    """Print the main menu options to the terminal.
+
+    Displays the four top-level actions available to the user. Output goes
+    to stdout; nothing is read or returned.
+    """
     print("=== A-Maze-ing ===")
     print("1. Re-generate a new maze")
     print("2. Show/Hide path")
@@ -29,7 +41,11 @@ def print_menu() -> None:
 
 
 def print_color_theme() -> None:
-    """Print the interactive menu options for colors."""
+    """Print the color sub-menu options to the terminal.
+
+    Lists the four named palettes followed by 'random' and 'back'. Output
+    goes to stdout; nothing is read or returned.
+    """
     print("=== Change the theme ===")
     for i, name in enumerate(PALETTE_NAMES, start=1):
         print(f"{i}. {name}")
@@ -40,12 +56,19 @@ def print_color_theme() -> None:
 def choose_palette(current: dict[str, Any]) -> dict[str, Any]:
     """Run the color sub-menu and return the chosen palette.
 
+    Loops until the user makes a valid selection. Picking 1-4 returns the
+    matching palette by index, 5 returns a randomly chosen palette, and 6
+    returns the caller's current palette unchanged. Invalid input reprints
+    the menu without leaving the loop.
+
     Args:
-        current: The palette currently in use, returned unchanged
-            if the user picks 'back'.
+        current: The palette currently in use, returned as-is when the
+            user picks 'back'. Expected to be a dict with keys 'name',
+            'wall', 'path', 'pattern'.
 
     Returns:
-        The newly chosen palette, or `current` if the user backed out.
+        The newly chosen palette dict, or `current` if the user backed out
+        without changing anything.
     """
     while True:
         print_color_theme()
@@ -68,9 +91,21 @@ def choose_palette(current: dict[str, Any]) -> dict[str, Any]:
 def run_menu(maze: MazeGenerator, config: dict[str, Any]) -> None:
     """Run the interactive menu loop until the user quits.
 
+    Renders the maze once on entry, then enters a loop that prints the main
+    menu, reads a choice, performs the corresponding action, and re-renders
+    the maze. Loop exits cleanly when the user picks 'd'. Maze regeneration
+    uses the same dimensions and entry/exit as the original config but with
+    a fresh random seed.
+
     Args:
-        maze: The initial maze to display and operate on.
-        config: The parsed configuration dict (used for re-generation).
+        maze: The initial MazeGenerator instance to display. Replaced
+            in-place when the user regenerates.
+        config: Parsed configuration dict containing 'width', 'height',
+            'entry', 'exit', 'perfect'. Used to construct new maze
+            instances when the user chooses 'a'.
+
+    Returns:
+        None. The function only returns when the user quits.
     """
     show_path = False
     current_palette = PALETTES[0]
