@@ -7,7 +7,7 @@
 #   By: yoantoin <yoantoin@student.42.fr>            +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/26 17:31:44 by yoantoin            #+#    #+#            #
-#   Updated: 2026/04/30 15:37:21 by yoantoin           ###   ########.fr      #
+#   Updated: 2026/04/30 15:53:41 by yoantoin           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -35,7 +35,7 @@ def _parse_point(value: str, key: str) -> tuple[int, int]:
         y = int(parts[1])
     except ValueError as exc:
         raise ValueError(f"{key} must contain two integers") from exc
-    if x < 1 or y < 1:
+    if x < 0 or y < 0:
         raise ValueError(f"{key} coordinates must be positive integers")
 
     return x, y
