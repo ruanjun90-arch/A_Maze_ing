@@ -1,7 +1,6 @@
 # 🌀 A-Maze-ing — Suivi de projet / 项目进度表
 
-> **Équipe / 团队** : Junruan + Yoan
-> **Dernière mise à jour / 最后更新** : 2026-04-20
+> **Équipe / 团队** : Junruan + yoantoin
 
 ---
 
@@ -9,28 +8,28 @@
 
 | Module | Responsable | Avancement | Status |
 |---|---|---|---|
-| `config_parser.py` | 🧑‍💻 Yoan | 6 / 6 | 🟢 Fait |
+| `config_parser.py` | 🧑‍💻 yoantoin | 6 / 6 | 🟢 Fait |
 | `a_maze_ing.py` (glue) | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait |
 | `maze_generator.py` — génération | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
 | `maze_generator.py` — sortie + BFS + validation | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
 | `pattern42.py` | 👩‍💻 Junruan | 1 / 1 | 🟢 Fait |
-| Visualisation (MLX et ASCII) | 🧑‍💻 Yoan & 👩‍💻 Junruan | 2 / 5 | 🟡 En cours |
-| Packaging `mazegen-*.whl` | 👩‍💻 Junruan | 0 / 3 | 🔴 À faire |
-| `README.md` | 🤝 Les deux | 0 / 6 | 🔴 À faire |
-| `Makefile` | 🧑‍💻 Yoan | 0 / 5 | 🔴 À faire |
+| Visualisation (ASCII) | 🧑‍💻 yoantoin & 👩‍💻 Junruan | 5 / 5 | 🟢 Fait  |
+| Packaging `mazegen-*.whl` | 👩‍💻 yoantoin | 0 / 3 | 🟡 En cours|
+| `README.md` | 🤝 Les deux | 6 / 6 | 🟢 Fait |
+| `Makefile` | 🧑‍💻 yoantoin | 5 / 5 | 🟢 Fait |
 
 **Légende / 图例** : 🟢 Fait / 完成 &nbsp;&nbsp; 🟡 En cours / 进行中 &nbsp;&nbsp; 🔴 À faire / 待办 &nbsp;&nbsp; ⚠️ Bloqué / 卡住
 
 ---
 
-## 🧩 Module 1 — `config_parser.py` (Yoan)
+## 🧩 Module 1 — `config_parser.py` (yoantoin)
 
-- [ ] Lire le fichier et ignorer les lignes `#` commentaires
-- [ ] Parser chaque ligne en `KEY=VALUE`
-- [ ] Convertir les types (`int`, `tuple`, `bool`)
-- [ ] Valider les champs individuels (valeurs positives, format `x,y`, etc.)
-- [ ] Retourner un `dict` conforme au contrat d'interface
-- [ ] Lever `ValueError` avec un message clair en cas de problème
+- [x] Lire le fichier et ignorer les lignes `#` commentaires
+- [x] Parser chaque ligne en `KEY=VALUE`
+- [x] Convertir les types (`int`, `tuple`, `bool`)
+- [x] Valider les champs individuels (valeurs positives, format `x,y`, etc.)
+- [x] Retourner un `dict` conforme au contrat d'interface
+- [x] Lever `ValueError` avec un message clair en cas de problème
 
 **Livrable / 交付物** : `parse_config(path: str) -> dict`
 
@@ -48,7 +47,6 @@
 
 ## 🏗️ Module 3 — `maze_generator.py` (Junruan)
 
-### Déjà fait / 已完成
 - [x] Classe `MazeGenerator` avec init
 - [x] Encodage bitmask (N=1, E=2, S=4, W=8)
 - [x] Recursive backtracker (`_carve`)
@@ -64,53 +62,40 @@
 
 ---
 
-## 🎨 Module 4 — Visualisation (à répartir)
+## 🎨 Module 4 — Visualisation (Junruan)
 
-**Choix à faire ensemble** :
-- [ ] ASCII terminal ** et ** MiniLibX ?
-- [ ] Afficher murs, entry, exit, chemin
-- [ ] Interaction : régénérer, afficher/cacher chemin, changer couleurs
-- [ ] Affichage spécial du motif « 42 » (optionnel)
-
+- [x] ASCII terminal
+- [x] Afficher murs, entry, exit, chemin
+- [x] Interaction : régénérer, afficher/cacher chemin, changer couleurs
+- [x] Affichage spécial du motif « 42 » (optionnel)
 
 ---
 
-## 📦 Module 5 — Packaging `mazegen-*.whl` (Junruan)
+## 📦 Module 5 — Packaging `mazegen-*.whl` (yoantoin)
 
 - [ ] `pyproject.toml` ou `setup.py`
-+---+---+---+---+
-|       |   |   |
-+---+   +---+---+
-|   |       |   |
-+---+---+   +---+
-|   |   |       |
-+---+---+---+---+
-
-3 x 4
-
 - [ ] Construction `.whl` ou `.tar.gz`
 - [ ] Tester l'installation dans un `venv` frais
-- [ ] Qui code ce module ?
 
 ---
 
 ## 📝 Module 6 — `README.md` (à faire ensemble)
 
-- [ ] Description + goal
-- [ ] Instructions d'installation et d'exécution
-- [ ] Structure du fichier config
-- [ ] Algorithme choisi + justification (Recursive Backtracker)
-- [ ] Description du module réutilisable
-- [ ] Gestion d'équipe : rôles, planning, retrospective, outils utilisés
+- [x] Description + goal
+- [x] Instructions d'installation et d'exécution
+- [x] Structure du fichier config
+- [x] Algorithme choisi + justification (Recursive Backtracker)
+- [x] Description du module réutilisable
+- [x] Gestion d'équipe : rôles, planning, retrospective, outils utilisés
 
 ---
 
-## 🔨 Module 7 — `Makefile` (Yoan)
+## 🔨 Module 7 — `Makefile` (yoantoin)
 
-- [ ] `install` — installer les dépendances
-- [ ] `run` — lancer le script principal
-- [ ] `debug` — lancer avec `pdb`
-- [ ] `lint` — `flake8 .` + `mypy` avec les flags requis
-- [ ] `clean` — supprimer `__pycache__`, `.mypy_cache`
+- [x] `install` — installer les dépendances
+- [x] `run` — lancer le script principal
+- [x] `debug` — lancer avec `pdb`
+- [x] `lint` — `flake8 .` + `mypy` avec les flags requis
+- [x] `clean` — supprimer `__pycache__`, `.mypy_cache`
 
 ---

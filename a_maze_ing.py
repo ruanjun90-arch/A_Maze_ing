@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/18 17:04:40 by junruan             #+#    #+#            #
-#   Updated: 2026/04/29 22:55:58 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/30 11:04:01 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -31,10 +31,10 @@ def main() -> None:
     """Entry point for the A-Maze-ing CLI.
 
     Parses the config file path from argv, builds the maze, writes the
-    solved maze to disk, prints an initial colored ASCII rendering, and
-    then hands control to the interactive menu loop. Any OSError or
-    ValueError raised during config parsing or file I/O is caught and
-    surfaced as a one-line error message before exiting with status 1.
+    solved maze to disk, and hands control to the interactive menu loop.
+    Any OSError or ValueError raised during config parsing or file I/O is
+    caught and surfaced as a one-line error message before exiting with
+    status 1.
 
     Args:
         None. Reads the config file path from sys.argv[1].

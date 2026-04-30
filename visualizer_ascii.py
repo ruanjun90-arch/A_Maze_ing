@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/27 08:50:23 by juruan              #+#    #+#            #
-#   Updated: 2026/04/29 22:24:46 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/30 12:05:18 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -85,16 +85,16 @@ def maze_to_ascii(
     Each logical cell is expanded to a 4-column by 2-row block on the output
     canvas, allowing walls (drawn with '=' and '║') and corners ('*') to sit
     between cells without overlapping. Entry and exit are marked with colored
-    heart glyphs; the solution path (if provided) uses '.' and sealed cells
+    heart glyphs; the solution path (if provided) uses '𒊹' and sealed cells
     use 'X'. Colors are emitted as ANSI 24-bit escape codes via rgb().
 
     Args:
         grid: 2D list indexed as grid[y][x] where each int is a bitmask of
             wall flags built from NORTH | WEST | EAST | SOUTH. A set bit
             means the wall on that side of the cell is closed.
-        entry: Coordinates of the entry cell as (x, y). Drawn as a green
-            heart on the canvas.
-        exit_: Coordinates of the exit cell as (x, y). Drawn as a red heart.
+        entry: Coordinates of the entry cell as (x, y). Drawn as a green 𒊹
+            on the canvas.
+        exit_: Coordinates of the exit cell as (x, y). Drawn as a red 𒊹.
             The trailing underscore avoids shadowing Python's built-in exit.
         path: Optional list of (x, y) coordinates forming the solution path
             from entry to exit. If None, no path is drawn.
@@ -153,13 +153,13 @@ def maze_to_ascii(
     for gy in range(H):
         for gx in range(W):
             if (gx, gy) == entry:
-                char = rgb(90, 140, 90, "♥")
+                char = rgb(90, 140, 90, "𒊹")
             elif (gx, gy) == exit_:
-                char = rgb(170, 80, 80, "♥")
+                char = rgb(170, 80, 80, "𒊹")
             elif (gx, gy) in pattern_set:
                 char = rgb(*pattern_color, "X")
             elif (gx, gy) in path_set:
-                char = rgb(*path_color, ".")
+                char = rgb(*path_color, "𒊹")
             else:
                 char = ' '
             canvas[2 * gy + 1][4 * gx + 2] = char
