@@ -1,11 +1,11 @@
 # Maze width (number of cells)
-WIDTH=15
+WIDTH=30
 # Maze height
-HEIGHT=15
+HEIGHT=30
 # Entry coordinates (x,y)
-ENTRY=0,3
+ENTRY=0,29
 # Exit coordinates (x,y)
-EXIT=9,14
+EXIT=29,0
 # Output filename
 OUTPUT_FILE=maze.txt
 # Is the maze perfect?
