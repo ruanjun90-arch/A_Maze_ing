@@ -11,6 +11,15 @@
 #                                                                             #
 # ########################################################################### #
 
+"""Generate the '42' logo pattern as sealed maze cells.
+
+Defines two ASCII templates (FOUR and TWO) representing the digits '4'
+and '2', and computes which maze cells should be sealed (left as walls)
+to render the logo centered inside the maze. Used by the maze generator
+when the user requests a non-perfect maze with the 42 pattern.
+"""
+
+
 FOUR = [
      "X..",
      "X..",
@@ -34,21 +43,27 @@ PATTERN_WIDTH = len(FOUR[0]) + SPACING + len(TWO[0])
 
 
 def get_42_cells(maze_width: int, maze_height: int) -> set[tuple[int, int]]:
-    """Return the coordinates of the centered sealed cells forming '42'.
+    """Return the global coordinates of cells forming a centered '42' logo.
 
-    The function computes the coordinates (x, y) of cells that should
-    be sealed (i.e. not carved) to render a centered '42' pattern inside
-    a maze of the provided dimensions.
+    Computes the (x, y) positions inside the maze where cells should be
+    sealed (kept as walls) to display the '42' pattern. The pattern is
+    centered using integer division, so any extra space biases toward
+    the top-left.
+
+    Assumes FOUR and TWO have equal height; only FOUR's height is used
+    to compute PATTERN_HEIGHT.
 
     Args:
-        maze_width (int): Width of the maze in cells.
-        maze_height (int): Height of the maze in cells.
+        maze_width: Width of the maze in cells. Must be >= PATTERN_WIDTH.
+        maze_height: Height of the maze in cells. Must be >= PATTERN_HEIGHT.
 
     Returns:
-        set[tuple[int, int]]: Set of (x, y) coordinates to be sealed.
+        Set of (x, y) tuples in maze-global coordinates (not pattern-local).
+        Returns the minimal set of cells where the ASCII templates have 'X'.
 
     Raises:
-        ValueError: If the maze is too small to contain the '42' pattern.
+        ValueError: If the maze is strictly smaller than the pattern in
+            either dimension. Equality (exact fit, no padding) is allowed.
     """
     if maze_width < PATTERN_WIDTH or maze_height < PATTERN_HEIGHT:
         raise ValueError("Maze too small to contain '42' pattern")
