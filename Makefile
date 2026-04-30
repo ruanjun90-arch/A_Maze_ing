@@ -6,17 +6,18 @@ PIP := $(if $(wildcard .venv/bin/pip),.venv/bin/pip,pip)
 install:
 	python3 -m venv .venv || true
 	.venv/bin/pip install --upgrade pip setuptools wheel || true
-	@if [ -f mlx-2.2-py3-none-any.whl ]; then \
-		.venv/bin/pip install mlx-2.2-py3-none-any.whl; \
-	else \
-		echo "Required wheel mlx-2.2-py3-none-any.whl not found in project root."; \
-		exit 1; \
-	fi
+#	@if [ -f ./wheel_package/mlx-2.2-py3-ubuntu-any.whl ]; then \
+#		.venv/bin/pip install ./wheel_package/mlx-2.2-py3-ubuntu-any.whl; \
+#	else \
+#		echo "Required wheel mlx-2.2-py3-ubuntu-any.whl not found in project wheel package directory."; \
+#		exit 1; \
+#	fi
 	@if [ -f requirements.txt ]; then \
 		.venv/bin/pip install -r requirements.txt; \
 	else \
 		echo "No requirements.txt found; skipping package install"; \
 	fi
+	chmod +x ./a_maze_ing.py
 
 run:
 	$(PYTHON) a_maze_ing.py config.txt

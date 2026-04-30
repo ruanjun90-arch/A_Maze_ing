@@ -4,10 +4,10 @@
 #                                                          :::      ::::::::  #
 #   config_parser.py                                     :+:      :+:    :+:  #
 #                                                      +:+ +:+         +:+    #
-#   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
+#   By: yoantoin <yoantoin@student.42.fr>            +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/26 17:31:44 by yoantoin            #+#    #+#            #
-#   Updated: 2026/04/28 23:59:41 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/30 15:37:21 by yoantoin           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -35,6 +35,8 @@ def _parse_point(value: str, key: str) -> tuple[int, int]:
         y = int(parts[1])
     except ValueError as exc:
         raise ValueError(f"{key} must contain two integers") from exc
+    if x < 1 or y < 1:
+        raise ValueError(f"{key} coordinates must be positive integers")
 
     return x, y
 
