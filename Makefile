@@ -4,8 +4,8 @@ PIP := $(if $(wildcard .venv/bin/pip),.venv/bin/pip,pip)
 .PHONY: install run debug clean lint lint-strict help
 
 install:
-	python3 -m venv .venv || true
-	.venv/bin/pip install --upgrade pip setuptools wheel || true
+	python3 -m venv .venv
+	.venv/bin/pip install --upgrade pip setuptools wheel
 
 	@if [ -f requirements.txt ]; then \
 		.venv/bin/pip install -r requirements.txt; \
