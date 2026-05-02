@@ -4,19 +4,32 @@
 #                                                          :::      ::::::::  #
 #   config_parser.py                                     :+:      :+:    :+:  #
 #                                                      +:+ +:+         +:+    #
-#   By: yoantoin <yoantoin@student.42.fr>            +#+  +:+       +#+       #
+#   By: yoantoin <yoantoin@student.42luxembourg.lu   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/26 17:31:44 by yoantoin            #+#    #+#            #
-#   Updated: 2026/04/30 15:53:41 by yoantoin           ###   ########.fr      #
+#   Updated: 2026/05/02 17:51:29 by yoantoin           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
-
 
 from __future__ import annotations
 from typing import Any
 
 
 def _parse_bool(value: str) -> bool:
+    """Parse a string value into a boolean.
+
+    Accepts various representations of true/false: 'true', '1', 'yes', 'y',
+    'on' for True; 'false', '0', 'no', 'n', 'off' for False. Case-insensitive.
+
+    Args:
+        value: String representation of a boolean value.
+
+    Returns:
+        True if value is a truthy representation, False if falsy.
+
+    Raises:
+        ValueError: If the value is not a recognized boolean representation.
+    """
     normalized = value.strip().lower()
     if normalized in {"true", "1", "yes", "y", "on"}:
         return True
@@ -26,6 +39,21 @@ def _parse_bool(value: str) -> bool:
 
 
 def _parse_point(value: str, key: str) -> tuple[int, int]:
+    """Parse a string coordinate value into a tuple of integers.
+
+    Expected format is 'x,y' where x and y are non-negative integers.
+
+    Args:
+        value: String in the form 'x,y' representing coordinates.
+        key: Name of the config key being parsed (used in error messages).
+
+    Returns:
+        Tuple of (x, y) as non-negative integers.
+
+    Raises:
+        ValueError: If the format is invalid, coordinates are not integers,
+            or coordinates are negative.
+    """
     parts = [part.strip() for part in value.split(",")]
     if len(parts) != 2 or not parts[0] or not parts[1]:
         raise ValueError(f"{key} must be in the form x,y")
@@ -42,7 +70,30 @@ def _parse_point(value: str, key: str) -> tuple[int, int]:
 
 
 def parse_config(path: str) -> dict[str, Any]:
-    """Read and validate a maze configuration file."""
+    """Read and validate a maze configuration file.
+
+    Parses a configuration file in KEY=VALUE format with optional comments
+    (lines starting with '#'). Validates all required keys and their values
+    according to maze constraints (dimensions, coordinates, etc.).
+
+    Args:
+        path: File path to the configuration file.
+
+    Returns:
+        Dictionary containing validated config values with keys:
+            - width (int): Maze width in cells, > 0
+            - height (int): Maze height in cells, > 0
+            - entry (tuple[int, int]): Entry point coordinates (x, y)
+            - exit (tuple[int, int]): Exit point coordinates (x, y)
+            - output_file (str): Path where maze output will be written
+            - perfect (bool): Whether to generate a perfect maze
+            - seed (int | None): Random seed for reproducibility (optional)
+
+    Raises:
+        FileNotFoundError: If the configuration file does not exist.
+        ValueError: If the file format is invalid, required keys are missing,
+            values fail validation, or constraints are violated.
+    """
 
     raw_values: dict[str, str] = {}
     allowed_keys = {
