@@ -7,13 +7,12 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/17 17:18:23 by junruan             #+#    #+#            #
-#   Updated: 2026/04/30 10:46:24 by junruan            ###   ########.fr      #
+#   Updated: 2026/05/02 17:15:33 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 import random
-from mazegen.constants import ALL_WALLS
-from mazegen.constants import DX, DY, DIRECTIONS, OPPOSITE
+from mazegen.constants import ALL_WALLS, DX, DY, DIRECTIONS, OPPOSITE
 from mazegen.pattern42 import get_42_cells
 from mazegen.solver import solve_bfs, path_to_directions
 from mazegen.validator import has_3x3_open_area
