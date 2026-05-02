@@ -1,6 +1,10 @@
 PYTHON := $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 PIP := $(if $(wildcard .venv/bin/pip),.venv/bin/pip,pip)
 
+.PHONY: install run debug clean lint lint-strict wheel help
+PYTHON := $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
+PIP := $(if $(wildcard .venv/bin/pip),.venv/bin/pip,pip)
+
 .PHONY: install run debug clean lint lint-strict help
 
 install:
@@ -39,4 +43,4 @@ lint-strict:
 
 help:
 	@echo "Targets: install run debug clean lint lint-strict"
-
+  

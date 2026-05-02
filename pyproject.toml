@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a-maze-ing"
+version = "1.0.0"
+description = "A Python maze generator and interactive ASCII visualizer"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Unlicense"}
+authors = [
+    {name = "junruan", email = "junruan@student.42.fr"},
+    {name = "yoantoin", email = "yoantoin@student.42.fr"},
+]
+keywords = ["maze", "generator", "visualizer", "ascii", "bfs", "dfs"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+]
+
+[project.scripts]
+a-maze-ing = "a_maze_ing:main"
+
+[project.optional-dependencies]
+dev = [
+    "flake8>=6.0",
+    "mypy>=1.5",
+]
+
+[tool.setuptools]
+packages = ["mazegen"]
+
+[tool.setuptools.package-data]
+mazegen = []
