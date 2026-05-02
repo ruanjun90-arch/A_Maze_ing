@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/17 17:18:23 by junruan             #+#    #+#            #
-#   Updated: 2026/04/26 21:45:02 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/30 10:46:24 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -29,15 +29,16 @@ class MazeGenerator:
         width: Maze width in cells.
         height: Maze height in cells.
         entry: (x, y) coordinate of the entry cell.
-        exit: (x, y) coordinate of the exit cell.
+        exit_: (x, y) coordinate of the exit cell.
         perfect: If True, generate a perfect maze (no loops).
         seed: Optional random seed for reproducible mazes.
 
     Attributes:
-        grid: 2D list[int] containing wall bitmasks for each cell.
-        visited: Set of coordinates that were visited/seeded as sealed.
-        path: List of coordinates forming a BFS path from entry to exit.
-        sealed: Set of coordinates that must remain sealed (e.g., '42').
+        grid: 2D list of wall bitmasks for each cell.
+        visited: Cells visited during carving (includes sealed).
+        path: BFS solution path from entry to exit.
+        sealed: Cells kept as walls to render the '42' pattern.
+            Empty set if the maze is too small for the pattern.
     """
     def __init__(
         self,
@@ -75,9 +76,7 @@ class MazeGenerator:
         return 0 <= x < self.width and 0 <= y < self.height
 
     def _validate_config(self) -> None:
-        """
-        Validate constructor parameters and raise ``ValueError`` on errors.
-        """
+        """Validate constructor parameters; raise ValueError on errors."""
 
         if self.width <= 0 or self.height <= 0:
             raise ValueError("width and height should be a positive value")
@@ -150,35 +149,51 @@ class MazeGenerator:
 
         return neighbors
 
-    def _carve(self, x: int, y: int) -> None:
-        """Recursively carve passages starting from cell (x, y).
+    def _carve(self, start_x: int, start_y: int) -> None:
+        """Carve passages from (start_x, start_y) using iterative DFS.
 
-        This implements a randomized depth-first search carving algorithm.
+        Uses an explicit stack rather than Python recursion to avoid
+        hitting the recursion limit on large mazes.
         """
 
-        self.visited.add((x, y))
-        unvisited = self._get_unvisited_neighbors(x, y)
-        random.shuffle(unvisited)
-        for direction in unvisited:
-            nx = x + DX[direction]
-            ny = y + DY[direction]
-            if (nx, ny) not in self.visited:
-                self._remove_wall(x, y, direction)
-                self._carve(nx, ny)
+        stack = [(start_x, start_y)]
+        self.visited.add((start_x, start_y))
+
+        while stack:
+            x, y = stack[-1]
+            unvisited = self._get_unvisited_neighbors(x, y)
+            random.shuffle(unvisited)
+
+            carved = False
+
+            for direction in unvisited:
+                nx = x + DX[direction]
+                ny = y + DY[direction]
+                if (nx, ny) not in self.visited:
+                    self._remove_wall(x, y, direction)
+                    self.visited.add((nx, ny))
+                    stack.append((nx, ny))
+                    carved = True
+                    break
+
+            if not carved:
+                stack.pop()
 
     def generate(self) -> list[list[int]]:
-        """Generate the maze and return the grid.
+        """Generate the maze and store the result in self.grid.
 
-        The method seeds the RNG if requested, applies a centered '42'
-        sealed pattern if available, performs carving, optionally adds
-        loops and validates the resulting maze for forbidden patterns.
+        Seeds the RNG, attempts to seal the centered '42' pattern
+        (skipped with a printed warning if the maze is too small),
+        carves passages via iterative DFS from the entry cell, optionally
+        adds loops when not perfect, and validates against forbidden 3x3
+        open areas.
 
         Returns:
             The generated grid as a 2D list of wall bitmasks.
 
         Raises:
-            ValueError: If the '42' pattern overlaps entry/exit or a
-                forbidden 3x3 open area is produced.
+            ValueError: If the '42' pattern overlaps entry/exit, or the
+                generated maze contains a forbidden 3x3 open area.
         """
 
         if self.seed is not None:
@@ -217,11 +232,12 @@ class MazeGenerator:
             direction = random.choice(DIRECTIONS)
             nx = x + DX[direction]
             ny = y + DY[direction]
+            if not (0 <= nx < self.width and 0 <= ny < self.height):
+                continue
             if (x, y) in self.sealed or (nx, ny) in self.sealed:
                 continue
-            if 0 <= nx < self.width and 0 <= ny < self.height:
-                if self.grid[y][x] & direction:
-                    self._remove_wall(x, y, direction)
+            if self.grid[y][x] & direction:
+                self._remove_wall(x, y, direction)
 
     def path_solution(self) -> str:
         """Return the computed BFS solution as a directions string.

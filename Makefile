@@ -1,9 +1,11 @@
-<<<<<<< Updated upstream
-=======
 PYTHON := $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 PIP := $(if $(wildcard .venv/bin/pip),.venv/bin/pip,pip)
 
 .PHONY: install run debug clean lint lint-strict wheel help
+PYTHON := $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
+PIP := $(if $(wildcard .venv/bin/pip),.venv/bin/pip,pip)
+
+.PHONY: install run debug clean lint lint-strict help
 
 install:
 	python3 -m venv .venv || true
@@ -31,19 +33,14 @@ clean:
 	-find . -type d -name "__pycache__" -exec rm -rf {} + || true
 	-rm -rf .mypy_cache .pytest_cache build dist *.egg-info || true
 
-wheel: clean
-	$(PYTHON) -m pip install --upgrade pip build
-	$(PYTHON) -m build --wheel
-
 lint:
 	flake8 .
 	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 lint-strict:
-	flake8 . wheel
+	flake8 .
 	mypy . --strict
 
 help:
 	@echo "Targets: install run debug clean lint lint-strict"
-
->>>>>>> Stashed changes
+  

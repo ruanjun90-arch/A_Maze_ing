@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/26 16:06:38 by junruan             #+#    #+#            #
-#   Updated: 2026/04/26 16:45:42 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/30 10:34:16 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -22,18 +22,26 @@ def solve_bfs(
 ) -> list[tuple[int, int]]:
     """Find the shortest path from entry to exit using breadth-first search.
 
+    BFS guarantees the returned path has the minimum number of steps among
+    all paths connecting entry to exit. Movement between two adjacent cells
+    is blocked when the wall bit on the relevant side is set in the source
+    cell's bitmask.
+
     Args:
-        grid (list[list[int]]): 2D grid of wall bitmasks. A wall bit
-            set in a cell blocks movement in that direction.
-        entry (tuple[int, int]): Starting cell coordinates as (x, y).
-        exit_ (tuple[int, int]): Target cell coordinates as (x, y).
+        grid: 2D grid of wall bitmasks indexed as grid[y][x]. Each cell
+            stores a combination of NORTH/EAST/SOUTH/WEST flags marking
+            its closed walls.
+        entry: Starting cell as (x, y).
+        exit_: Target cell as (x, y). Trailing underscore avoids
+            shadowing the built-in exit().
 
     Returns:
-        list[tuple[int, int]]: Ordered list of coordinates from entry to exit
-            (inclusive). Each element is an (x, y) tuple.
+        Ordered list of (x, y) tuples from entry to exit, both inclusive.
+        Length is 1 when entry == exit_.
 
     Raises:
-        ValueError: If the exit is not reachable from the entry.
+        ValueError: If exit_ is not reachable from entry (disconnected
+            regions, or all paths blocked by walls).
     """
     queue: deque[tuple[int, int]] = deque([entry])
     visited: set[tuple[int, int]] = {entry}
@@ -73,21 +81,25 @@ def solve_bfs(
 
 
 def path_to_directions(path: list[tuple[int, int]]) -> str:
-    """Convert a path (sequence of adjacent cells) into directions.
+    """Convert a sequence of adjacent cells into a direction string.
 
-    The returned string contains single-letter compass directions:
-    'N', 'E', 'S', 'W' corresponding to each step from one cell to
-    the next.
+    Each step between two consecutive cells is encoded as one of
+    'N', 'E', 'S', 'W'. The coordinate system follows screen
+    conventions: x grows rightward (E), y grows downward (S). So
+    a step from (0, 0) to (0, 1) is 'S', not 'N'.
 
     Args:
-        path (list[tuple[int, int]]): Sequence of adjacent coordinates
-            as (x, y) tuples.
+        path: Sequence of (x, y) cells. Consecutive cells must be
+            orthogonally adjacent (differ by exactly 1 in x or y,
+            not both).
 
     Returns:
-        str: Concatenated direction letters representing the path.
+        Concatenated direction letters, one per step. Empty string
+        when path has 0 or 1 element (no steps to take).
 
     Raises:
-        ValueError: If two consecutive cells in `path` are not adjacent.
+        ValueError: If two consecutive cells in path differ by more
+            than one cell, or differ in both x and y (diagonal move).
     """
     solution: list[str] = []
 

@@ -7,7 +7,7 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/26 16:20:47 by junruan             #+#    #+#            #
-#   Updated: 2026/04/26 17:10:20 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/29 23:02:46 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -20,19 +20,28 @@ def save_to_file(
 ) -> None:
     """Write the maze output file in the project's expected format.
 
-    The output format consists of a sequence of hex-encoded rows
-    (one per line), a blank line, the entry coordinates, the exit
-    coordinates, and finally the solution string on its own line.
+    The file layout is:
+        - One line per grid row, each cell as an uppercase hex digit
+          with no separator.
+        - A blank line.
+        - Entry coordinates on their own line as "x,y".
+        - Exit coordinates on their own line as "x,y".
+        - Solution string on its own line.
 
     Args:
-        filename (str): Path to the file to write.
-        grid (list[list[int]]): 2D grid of wall bitmasks (height x width).
-        entry (tuple[int, int]): Entry cell as (x, y).
-        exit_ (tuple[int, int]): Exit cell as (x, y).
-        solution (str): Solution directions string (e.g. "NESW...").
+        filename: Path to the output file. Overwrites if it exists.
+        grid: 2D grid of wall bitmasks indexed as grid[y][x].
+        entry: Entry cell as (x, y).
+        exit_: Exit cell as (x, y). Trailing underscore avoids
+            shadowing the built-in exit().
+        solution: Direction string composed of N/E/S/W characters,
+            one per step from entry to exit.
 
     Returns:
-        None: The function writes to disk and returns nothing.
+        None. The function's effect is the file written to disk.
+
+    Raises:
+        OSError: If the file cannot be opened or written.
     """
 
     with open(filename, "w") as f:

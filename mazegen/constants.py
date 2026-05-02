@@ -7,9 +7,18 @@
 #   By: junruan <junruan@student.42.fr>              +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/04/26 15:58:26 by junruan             #+#    #+#            #
-#   Updated: 2026/04/26 16:05:17 by junruan            ###   ########.fr      #
+#   Updated: 2026/04/30 10:48:54 by junruan            ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
+
+"""Wall direction constants and movement vectors used across the project.
+
+Walls are encoded as a bitmask: each direction is a distinct power of
+two so a cell can hold any combination of closed walls in a single int
+(see ALL_WALLS). DX/DY map a direction to its (x, y) movement delta;
+OPPOSITE pairs each direction with the wall it shares with its neighbor.
+"""
+
 
 NORTH: int = 1
 EAST: int = 2
