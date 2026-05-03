@@ -14,7 +14,7 @@
 | `maze_generator.py` — sortie + BFS + validation | 👩‍💻 Junruan | 5 / 5 | 🟢 Fait|
 | `pattern42.py` | 👩‍💻 Junruan | 1 / 1 | 🟢 Fait |
 | Visualisation (ASCII) | 🧑‍💻 yoantoin & 👩‍💻 Junruan | 5 / 5 | 🟢 Fait  |
-| Packaging `mazegen-*.whl` | 👩‍💻 yoantoin | 0 / 3 | 🟡 En cours|
+| Packaging `mazegen-*.whl` | 👩‍💻 yoantoin | 3 / 3 | 🟢 Fait|
 | `README.md` | 🤝 Les deux | 6 / 6 | 🟢 Fait |
 | `Makefile` | 🧑‍💻 yoantoin | 5 / 5 | 🟢 Fait |
 
@@ -73,9 +73,9 @@
 
 ## 📦 Module 5 — Packaging `mazegen-*.whl` (yoantoin)
 
-- [ ] `pyproject.toml` ou `setup.py`
-- [ ] Construction `.whl` ou `.tar.gz`
-- [ ] Tester l'installation dans un `venv` frais
+- [x] `pyproject.toml` ou `setup.py`
+- [x] Construction `.whl` ou `.tar.gz`
+- [x] Tester l'installation dans un `venv` frais
 
 ---
 
