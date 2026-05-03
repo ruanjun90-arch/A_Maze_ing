@@ -1,0 +1,15 @@
+[flake8]
+exclude =
+    .git,
+    __pycache__,
+    build,
+    dist,
+    .venv,
+    venv,
+    .mypy_cache,
+    .pytest_cache,
+    .vscode
+    README.md
+    mazegen/README.md
+    .flake8
+    Makefile
